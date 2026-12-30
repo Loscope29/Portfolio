@@ -5,7 +5,7 @@
 // Champs :
 //   id         identifiant court, sans espace
 //   secteur    l'un des noms de `secteurs`
-//   discipline "Data science", "IA générative" ou "IoT et cloud"
+//   discipline "Data science", "Analyse de données", "IA générative", "IoT et cloud" ou "Cloud et DevOps"
 //   nom        titre court
 //   question   la question métier, en une phrase (sert au nuage et au référencement)
 //   probleme, approche, resultat   la fiche du projet, une phrase chacun
@@ -22,6 +22,7 @@ export const secteurs = [
   'Grande distribution',
   'E-commerce',
   'Banque et finance',
+  'Formation',
 ];
 
 const GH = 'https://github.com/Loscope29';
@@ -32,24 +33,24 @@ export const projets = [
     id: 'fireprotect',
     secteur: 'Santé',
     discipline: 'IoT et cloud',
-    nom: 'FireProtect',
+    nom: 'AssetProtect', // s'appelait FireProtect jusqu'au 3 décembre 2026 ; l'id garde l'adresse de la page
     question: 'Détecter un départ de feu, sur une plateforme hébergée en local.',
     probleme: 'Alerter vite, sans fausse alarme, sans confier les données de plusieurs clients à un service tiers.',
-    approche: 'Capteurs LoRaWAN, détection confirmée par plusieurs capteurs, serveur hébergé en local, clients isolés dans la base.',
-    resultat: 'En production chez IBMH Conseils : alarmes et sirènes déclenchées sans intervention, données gardées sur un serveur maîtrisé.',
-    pile: 'Django, Next.js, TimescaleDB, Traefik',
+    approche: 'Capteurs LoRaWAN, détection confirmée par plusieurs capteurs, alertes par e-mail et WhatsApp, clients isolés dans la base.',
+    resultat: 'En production chez IBMH Conseils : sirènes déclenchées sans intervention, puis relance et escalade si personne ne prend l’alarme en charge.',
+    pile: 'Django, Next.js, PostgreSQL, ChirpStack, Traefik',
     depot: null,
     demo: null,
     client: 'IBMH Conseils',
     visuel: {
       type: 'chaine',
-      titre: 'Chaîne de détection FireProtect',
+      titre: 'Chaîne de détection AssetProtect',
       etapes: [
         ['Capteurs', 'fumée, déclencheur manuel'],
         ['Réseau LoRaWAN', 'ChirpStack, MQTT'],
         ['Détection', 'Django, confirmation multi-capteurs'],
         ['Données', 'hébergées en local, isolées par client'],
-        ['Action', 'sirènes, relais, notifications'],
+        ['Action', 'sirènes, e-mail, WhatsApp, escalade'],
       ],
     },
   },
@@ -60,9 +61,9 @@ export const projets = [
     nom: 'Celsius',
     question: 'Surveiller la chaîne du froid en continu, données hébergées en local.',
     probleme: 'Remplacer les relevés de température à la main par une surveillance continue, sans sortir les données des clients.',
-    approche: 'Capteurs LoRaWAN, organisation client, site, bâtiment, local, alertes de seuil automatiques, déploiement en local.',
-    resultat: 'En production chez IBMH Conseils, pour des clients répartis sur plusieurs sites, chacun isolé des autres.',
-    pile: 'LoRaWAN, ChirpStack, Docker, GitHub Actions',
+    approche: 'Capteurs de température, de porte et de courant, alertes par e-mail et WhatsApp avec escalade, mesures impossibles à modifier après coup.',
+    resultat: 'En production chez IBMH Conseils, avec des rapports PDF et CSV et un assistant d’aide par LLM ; chaque client est isolé des autres.',
+    pile: 'Django, Next.js, TimescaleDB, ChirpStack, LLM, Docker, GitHub Actions',
     depot: null,
     demo: null,
     client: 'IBMH Conseils',
@@ -74,8 +75,8 @@ export const projets = [
         ['Client', 'par exemple un groupe hospitalier'],
         ['Site', 'plusieurs par client'],
         ['Bâtiment', ''],
-        ['Étage', ''],
-        ['Local', 'frigo, congélateur, chambre froide'],
+        ['Équipement', 'frigo, congélateur, chambre froide'],
+        ['Capteur', 'température, porte, courant'],
       ],
     },
   },
@@ -185,6 +186,32 @@ export const projets = [
       ],
     },
   },
+  {
+    id: 'fraude',
+    secteur: 'Banque et finance',
+    discipline: 'Data science',
+    nom: 'Fraude par carte',
+    question: 'Quelles transactions bloquer, sans gêner les clients honnêtes ?',
+    probleme: 'Repérer des fraudes très rares, 0,17 % des transactions, sans noyer les analystes sous les fausses alertes.',
+    approche: 'Seize combinaisons de modèles et de rééquilibrages comparées dans MLflow, données versionnées avec DVC, seuil calibré.',
+    resultat: '59 fraudes sur 71 détectées en validation, pour 2 fausses alertes. Sur des périodes futures, la détection descend à 73 %.',
+    mesure: { valeur: '83,1 %', unite: 'des fraudes détectées, en validation' },
+    pile: 'XGBoost, MLflow, DVC, FastAPI, Streamlit, Docker',
+    depot: `${GH}/Fraud-Detection-Machine-Learning`,
+    demo: null, // TODO : URL de la démo en ligne
+    visuel: {
+      type: 'barres',
+      titre: 'Average precision en validation, meilleure variante de chaque modèle',
+      max: 1,
+      barres: [
+        ['Isolation Forest, non supervisé', 0.1427, '0,143'],
+        ['Régression logistique', 0.7659, '0,766'],
+        ['Arbre de décision', 0.818, '0,818'],
+        ['Random Forest', 0.8393, '0,839'],
+        ['XGBoost', 0.8509, '0,851', true],
+      ],
+    },
+  },
 
   // ---------- Grande distribution ----------
   {
@@ -210,7 +237,59 @@ export const projets = [
       ],
     },
   },
+  {
+    id: 'marge',
+    secteur: 'Grande distribution',
+    discipline: 'Analyse de données',
+    nom: 'Pilotage de la marge',
+    question: 'Pourquoi la marge a-t-elle chuté d’un tiers ?',
+    probleme: 'Entre 2023 et 2025, la marge passe de 251 à 168 M$ alors que son taux reste stable : il faut trouver d’où vient la baisse.',
+    approche: '2,3 millions de lignes de vente dans PostgreSQL, contrôles qualité, schéma en étoile, analyse SQL et tableau de bord Power BI.',
+    resultat: 'Les clients américains expliquent 76,3 % de la baisse des ventes. Trois actions chiffrées en découlent, sur des données fictives (Contoso).',
+    mesure: { valeur: '76,3 %', unite: 'de la baisse expliquée par un seul marché' },
+    pile: 'PostgreSQL, SQL, Power BI, DAX, Docker, PowerShell',
+    depot: `${GH}/pilotage-ventes-marge`,
+    demo: null,
+    visuel: {
+      type: 'barres',
+      titre: 'Baisse des quantités vendues de 2023 à 2025, par catégorie',
+      max: 65,
+      barres: [
+        ['TV and Video', 57.1, '−57,1 %', true],
+        ['Home Appliances', 31.75, '−31,8 %'],
+        ['Computers', 25.2, '−25,2 %'],
+        ['Cell phones', 16.6, '−16,6 %'],
+        ['Music, Movies and Audio Books', 7.9, '−7,9 %'],
+      ],
+    },
+  },
 
+  // ---------- Formation ----------
+  {
+    id: 'model2prod',
+    secteur: 'Formation',
+    discipline: 'Cloud et DevOps',
+    nom: 'Model2Prod',
+    question: 'Apprendre à déployer de l’IA avec Terraform, sans compte cloud ni facture.',
+    probleme: 'S’exercer à Terraform sur un vrai cloud demande un compte, coûte de l’argent et expose à des erreurs.',
+    approche: 'Un simulateur Terraform écrit en JavaScript, qui lit le HCL et reproduit plan, apply, état et erreurs, au service de missions guidées.',
+    resultat: 'En ligne sur model2prod.com : 20 missions et 5 certifications, sur AWS, Google Cloud et Azure.',
+    mesure: { valeur: '20', unite: 'missions guidées, en ligne' },
+    pile: 'JavaScript, Terraform, Vite, Node.js, Fastify, PostgreSQL',
+    depot: null,
+    demo: 'https://www.model2prod.com',
+    visuel: {
+      type: 'chaine',
+      titre: 'Le parcours, chapitre par chapitre',
+      etapes: [
+        ['Les bases', 'HCL, plan, apply, état, variables'],
+        ['AWS', 'S3, IAM, SageMaker, Bedrock'],
+        ['Google Cloud', 'Vertex AI, Cloud Run'],
+        ['Azure', 'Azure OpenAI, Key Vault'],
+        ['Mise en production', 'modules, état distant, dérive'],
+      ],
+    },
+  },
 
   // ---------- IA générative ----------
   {

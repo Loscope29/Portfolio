@@ -32,7 +32,7 @@ Puis ouvrir http://localhost:5173. Le script produit aussi `dist/`, le dossier e
 |---|---|---|
 | `id` | identifiant court, unique, sans espace | `'fraude'` |
 | `secteur` | un nom de la liste `secteurs` en haut du fichier | `'Banque et finance'` |
-| `discipline` | `'Data science'`, `'IA générative'` ou `'IoT et cloud'` | `'Data science'` |
+| `discipline` | `'Data science'`, `'Analyse de données'`, `'IA générative'`, `'IoT et cloud'` ou `'Cloud et DevOps'` | `'Data science'` |
 | `nom` | titre court | `'Détection de fraude'` |
 | `question` | la question métier, en une phrase | `'Quelles transactions bloquer avant le paiement ?'` |
 | `mesure` | le résultat principal, ou supprimer la ligne | `{ valeur: '82 %', unite: 'des fraudes détectées' }` |

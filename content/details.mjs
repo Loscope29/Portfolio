@@ -11,14 +11,17 @@
 export const details = {
   fireprotect: {
     contexte: [
-      'Une plateforme de supervision incendie pour plusieurs clients : détection d’un départ de feu et alertes techniques (batterie, communication) à partir de capteurs LoRaWAN.',
-      'Quand un incendie est confirmé, la plateforme déclenche les actionneurs (sirènes, relais) et prévient les équipes concernées, sans intervention humaine.',
+      'Une plateforme de supervision incendie et électrique pour plusieurs clients, appelée FireProtect jusqu’en décembre 2026 : détection d’un départ de feu, appareils électriques à l’arrêt et alertes techniques, à partir de capteurs LoRaWAN.',
+      'Quand un incendie est confirmé, la plateforme fait sonner les sirènes de la zone et prévient les équipes par e-mail et WhatsApp, sans intervention humaine.',
       'La plateforme est hébergée en local, sur un serveur maîtrisé : les données des clients ne passent par aucun service tiers, et chaque client ne voit que les siennes.',
     ],
-    donnees: 'Les trames radio des capteurs : fumée, déclencheur manuel, niveau de batterie et qualité du signal, stockées en séries temporelles.',
+    donnees: 'Les trames radio des capteurs : fumée, déclencheur manuel, courant électrique, niveau de batterie et qualité du signal.',
     etapes: [
       'Réseau LoRaWAN avec ChirpStack et transmission des trames par MQTT.',
-      'Ingestion et détection dans Django : un incendie est confirmé par plusieurs capteurs avant de déclencher l’alarme.',
+      'Ingestion et détection dans Django : pré-alarme au premier capteur, alarme quand plusieurs capteurs de la zone la confirment.',
+      'Alertes par e-mail et WhatsApp selon la gravité et le site, avec relance, escalade et prise en charge.',
+      'Suivi électrique par pinces de courant : appareils en marche ou arrêtés, alerte à l’arrêt.',
+      'Journal immuable de toutes les actions et rapport PDF en fin d’alarme.',
       'PostgreSQL et TimescaleDB, chaque client isolé par Row-Level Security au niveau de la base.',
       'Interfaces Next.js à trois niveaux : plateforme, client et site.',
       'Serveur de production sécurisé, conteneurs Docker, HTTPS par Traefik, CI/CD GitHub Actions.',
@@ -33,19 +36,23 @@ export const details = {
 
   celsius: {
     contexte: [
-      'La surveillance de la chaîne du froid (réfrigérateurs, congélateurs, chambres froides) par capteurs LoRaWAN, pour des clients qui ont chacun plusieurs sites, par exemple un groupe hospitalier.',
+      'La surveillance de la chaîne du froid (réfrigérateurs, congélateurs, chambres froides) par capteurs LoRaWAN, en santé et en restauration, pour des clients qui ont chacun plusieurs sites, par exemple un groupe hospitalier.',
       'Tous les clients partagent une instance et une base, et leurs données restent séparées.',
-      'La plateforme est déployée en local : les relevés restent sur un serveur maîtrisé, et les alertes de seuil remplacent les contrôles faits à la main.',
+      'La plateforme est déployée en local : les relevés restent sur un serveur maîtrisé, et les alertes remplacent les contrôles faits à la main.',
     ],
-    donnees: 'Les relevés de température des capteurs, rangés par client, site, bâtiment, étage et local.',
+    donnees: 'Les relevés des capteurs (température, ouverture de porte, courant électrique), rangés par client, site, bâtiment et équipement.',
     etapes: [
-      'Pont entre ChirpStack et la plateforme pour recevoir les relevés des capteurs.',
-      'Serveur multi-clients et interface web, alertes sur dépassement de seuil.',
-      'Tests du pont, de l’isolation entre clients et de bout en bout.',
+      'Réception des relevés par un webhook ChirpStack, stockage en séries temporelles dans TimescaleDB.',
+      'Détection des incidents : température hors plage, capteur muet, batterie faible, porte restée ouverte, appareil arrêté.',
+      'Alertes par e-mail et WhatsApp selon le planning du client, avec relance puis escalade à la direction.',
+      'Conformité : mesures impossibles à modifier, journal d’audit chaîné par SHA-256, rapports PDF et export CSV.',
+      'Assistant d’aide par LLM : plusieurs fournisseurs au choix, coût suivi à la question et jeu d’évaluation.',
+      'Isolation des clients par Row-Level Security, tests du serveur et de bout en bout.',
       'Déploiement en conteneurs Docker, CI et déploiement automatisés avec GitHub Actions.',
     ],
     resultats: [
-      ['5', 'niveaux d’organisation : client, site, bâtiment, étage, local'],
+      ['5', 'niveaux d’organisation : client, site, bâtiment, équipement, capteur'],
+      ['3', 'types de capteurs : température, porte, courant'],
       ['Local', 'déploiement en local, clients isolés dans une même base'],
     ],
   },
@@ -154,6 +161,86 @@ export const details = {
     limites: [
       'L’impact financier dépend des coûts unitaires retenus (50 € et 360 €), qui restent à valider avec le métier.',
       'Atteindre −25 % de départs supposerait de retenir environ 35 % des clients détectés, une hypothèse à valider sur le terrain.',
+    ],
+  },
+
+  fraude: {
+    contexte: [
+      'Une fraude manquée coûte de l’argent, une fausse alerte bloque un client honnête. Avec 0,17 % de fraudes, un modèle qui répondrait toujours « rien à signaler » aurait raison presque à chaque fois, sans servir à rien.',
+      'Le projet compare donc les modèles sur l’average precision, puis règle le seuil pour équilibrer fraudes détectées et fausses alertes.',
+    ],
+    donnees: '284 807 transactions par carte bancaire sur environ 48 heures, dont 492 fraudes. Les variables sont anonymisées, sauf le montant et l’heure.',
+    etapes: [
+      'Retrait de 1 081 doublons exacts, découpage entraînement, validation et test, données versionnées avec DVC.',
+      'Seize combinaisons : quatre modèles et quatre façons de traiter le déséquilibre, suivies dans MLflow.',
+      'Isolation Forest comme référence non supervisée.',
+      'Seuil calibré à 0,252 sur la validation, puis analyse de sensibilité aux coûts.',
+      'Validation temporelle : entraîner sur le passé, évaluer sur trois périodes futures.',
+      'API FastAPI, interface Streamlit pour les analystes, Docker Compose et tests automatisés.',
+    ],
+    resultats: [
+      ['83,1 %', 'des fraudes détectées en validation, 59 sur 71'],
+      ['2', 'fausses alertes sur 42 488 transactions honnêtes'],
+      ['73 %', 'des fraudes détectées sur les périodes futures, 224 sur 305'],
+      ['0,851', 'd’average precision, contre 0,143 pour Isolation Forest'],
+    ],
+    limites: [
+      'Le modèle et le seuil ont été choisis sur la validation : ces scores peuvent être optimistes, et le modèle n’a pas encore été évalué sur un jeu de test indépendant.',
+      'L’historique couvre environ 48 heures : la tenue dans le temps n’est pas démontrée.',
+      'Les coûts d’une fraude manquée et d’une fausse alerte sont simulés. Le modèle reste un prototype, pas un outil prêt pour la production.',
+    ],
+  },
+
+  marge: {
+    contexte: [
+      'La marge d’un distributeur perd un tiers en deux ans, alors que son taux reste stable à 56 % : l’entreprise ne vend pas à perte, elle vend moins, et moins cher.',
+      'L’analyse descend jusqu’à la cause visible : les clients américains passent de 3,45 à 2,58 commandes par an, alors que les autres clients commandent plus souvent qu’avant.',
+    ],
+    source: ['Contoso Data Generator V2, SQLBI', 'https://github.com/sql-bi/Contoso-Data-Generator-V2-Data'],
+    donnees: 'Contoso, un jeu d’exemple fictif publié par Microsoft : 980 666 commandes et 2,3 millions de lignes de vente, de mai 2016 à décembre 2025.',
+    etapes: [
+      'Chargement de 8 fichiers CSV dans PostgreSQL, puis 12 contrôles qualité.',
+      'Schéma en étoile : une table de faits et 4 dimensions, égales à la source au centime près.',
+      'Analyse SQL : effet prix et effet quantité séparés, produit par produit.',
+      'Tableau de bord Power BI en 3 pages : vue d’ensemble, produits, clients et marchés.',
+      'Chargement mensuel en une commande, avec 5 tests : un seul échec annule tout et affiche une alerte.',
+      'Cinq pannes provoquées pour vérifier que les contrôles les détectent.',
+    ],
+    resultats: [
+      ['76,3 %', 'de la baisse des ventes vient des clients américains'],
+      ['12,0 M$', 'de marge par an, scénario de relance des clients inactifs'],
+      ['−10,7 %', 'de prix à produits identiques, contre −19,0 % en apparence'],
+      ['5 sur 5', 'pannes provoquées détectées, données intactes'],
+    ],
+    limites: [
+      'Les données sont fictives : le projet montre une méthode, pas un gain réel.',
+      'Les gains sont des scénarios : ils ne s’additionnent pas et ne déduisent pas le coût des actions.',
+      'Les données montrent ce qui a baissé, pas pourquoi : il manque les stocks, les prix des concurrents et les dépenses marketing.',
+      'Le chargement se lance à la main, sur un seul ordinateur.',
+    ],
+  },
+
+  model2prod: {
+    contexte: [
+      'Un jeu pour apprendre Terraform en déployant des solutions d’IA. Le joueur rejoint une startup fictive et résout des tickets dans un éditeur et un terminal simulés.',
+      'Rien n’est créé chez un fournisseur cloud : aucun compte à ouvrir, aucune facture possible, et le droit de se tromper.',
+    ],
+    etapes: [
+      'Moteur Terraform en JavaScript : analyse du HCL, graphe de dépendances, différence entre configuration et état.',
+      'Commandes init, validate, plan, apply, destroy et state, avec des sorties et des erreurs proches de l’outil réel.',
+      'Ressources simulées pour AWS, Google Cloud et Azure : SageMaker, Bedrock, Vertex AI, Cloud Run, Azure OpenAI.',
+      'Vingt missions guidées, puis un examen sans aide à la fin de chaque chapitre.',
+      'API Node.js et Fastify, PostgreSQL, et partie jouable hors ligne.',
+      'Tests automatisés du moteur, des missions, de la base et de l’API.',
+    ],
+    resultats: [
+      ['20', 'missions guidées, en 5 chapitres'],
+      ['5', 'certifications passées sans aide'],
+      ['3', 'clouds : AWS, Google Cloud et Azure'],
+    ],
+    limites: [
+      'C’est une simulation : elle reproduit les comportements utiles pour apprendre, pas la totalité de Terraform ni des trois clouds.',
+      'Les certificats sont ceux de Model2Prod, pas la certification officielle HashiCorp.',
     ],
   },
 

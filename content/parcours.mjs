@@ -14,22 +14,32 @@
 
 export const parcours = [
   {
-    quand: '2026',
+    quand: 'Janvier 2027 à février 2028',
+    type: 'Formation',
+    titre: 'Mastère Spécialisé Data and Generative AI Engineering',
+    lieu: 'EFREI Paris, Villejuif',
+    missions: [
+      'En alternance : deux semaines en entreprise, une semaine à l’école.',
+    ],
+  },
+  {
+    quand: 'Septembre à décembre 2026',
     type: 'CDD',
     titre: 'Data engineer et AI engineer',
     lieu: 'IBMH Conseils, Nantes',
     missions: [
-      'Conception et déploiement de pipelines ETL pour l’ingestion et la transformation de données métier.',
-      'Intégration de modèles d’IA et de machine learning pour automatiser des tâches répétitives et aider à la décision.',
+      'Conception et déploiement de pipelines ETL : collecte continue des données de capteurs posés sur des équipements biomédicaux.',
+      'Détection des dysfonctionnements (dérive de température, appareil arrêté, capteur muet), alertes par e-mail et WhatsApp avec escalade.',
+      'Assistant d’aide par LLM dans Celsius, avec suivi du coût et jeu d’évaluation.',
       'Assistant vocal pour conduire des entretiens de terrain : transcription, analyse et structuration des réponses.',
       'Intégration d’un LLM qui résume les échanges pour faciliter la décision.',
     ],
-    tags: ['ETL', 'NLP', 'LLM', 'Python'],
+    tags: ['ETL', 'NLP', 'LLM', 'Python', 'TimescaleDB'],
   },
   {
-    quand: '2026',
+    quand: 'Avril à septembre 2026',
     type: 'Stage',
-    titre: 'Plateformes IoT FireProtect et Celsius',
+    titre: 'Plateformes IoT AssetProtect (ex-FireProtect) et Celsius',
     lieu: 'IBMH Conseils, Nantes',
     missions: [
       'Conception, développement et déploiement en autonomie de deux plateformes IoT en production, hébergées en local.',
@@ -41,20 +51,20 @@ export const parcours = [
     tags: ['LoRaWAN', 'Django', 'Next.js', 'TimescaleDB', 'Docker', 'Grafana'],
   },
   {
-    quand: '2024 à 2026',
+    quand: 'Septembre 2023 à octobre 2026',
     type: 'Formation',
     titre: 'Master Data Science',
-    lieu: 'Saint Jean Ingénieur, Nantes',
+    lieu: 'Saint Jean Ingénieur, Yaoundé',
     missions: [
       'M1 puis M2, diplômé en 2026.',
       'En M2 : NLP, deep learning, data visualisation, data management, marketing analytique, Django et gestion de projet.',
     ],
   },
   {
-    quand: '2022 à 2023',
+    quand: '2021 à 2023',
     type: 'Formation',
     titre: 'Licence génie logiciel et BTS informatique',
-    lieu: 'Instituts des Sciences, Arts et Métiers',
+    lieu: 'ISSAM, Yaoundé',
   },
 ];
 
@@ -70,13 +80,15 @@ export const outils = [
   ]],
   ['Cloud', 'nuage', [
     ['AWS Lambda, S3, ECR, IAM'], ['Google Cloud Run', 'googlecloud'], ['Azure Container Apps'],
+    ['Terraform', 'terraform'],
   ]],
   ['Production', 'Grande distribution', [
     ['Docker', 'docker'], ['FastAPI', 'fastapi'], ['Traefik', 'traefikproxy'], ['GitHub Actions', 'githubactions'],
     ['Prometheus', 'prometheus'], ['Grafana', 'grafana'], ['Linux', 'linux'],
   ]],
   ['Données', 'base', [
-    ['PostgreSQL', 'postgresql'], ['TimescaleDB', 'timescale'], ['MLflow', 'mlflow'], ['Jupyter', 'jupyter'],
+    ['SQL'], ['PostgreSQL', 'postgresql'], ['TimescaleDB', 'timescale'], ['Power BI'], ['MLflow', 'mlflow'],
+    ['DVC', 'dvc'], ['Jupyter', 'jupyter'],
   ]],
   ['Web et IoT', 'ondes', [
     ['Django', 'django'], ['Flask', 'flask'], ['Next.js', 'nextdotjs'], ['Streamlit', 'streamlit'],

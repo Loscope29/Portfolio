@@ -49,6 +49,7 @@ const ICONES = {
   'Grande distribution': '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 2.004 0L20.7 7"/>',
   'Immobilier': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   'IA générative': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  'Formation': '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
   gauche: '<path d="m15 18-6-6 6-6"/>',
   droite: '<path d="m9 18 6-6-6-6"/>',
   graphique: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
@@ -173,7 +174,7 @@ const nuage = JSON.stringify({
 // Preuves chiffrées : uniquement des résultats déjà présents dans les projets
 // [valeur, unité, ce qu'elle mesure, id du projet, nom affiché si différent du projet]
 const preuves = [
-  ['2', '', 'plateformes en production, hébergées en local', 'fireprotect', 'FireProtect et Celsius'],
+  ['2', '', 'plateformes en production, hébergées en local', 'fireprotect', 'AssetProtect et Celsius'],
   ['3', '', 'clouds pour un même assistant RAG en ligne', 'rag'],
   ['−14,6', '%', 'de coût, gain mesuré face à la règle en place', 'demande'],
   ['82,3', '%', 'des départs clients détectés', 'churn'],
@@ -201,8 +202,8 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Luc Obama, data scientist et AI engineer à Nantes</title>
-  <meta name="description" content="Luc Obama, data scientist et AI engineer à Nantes : assistants RAG en ligne, automatisation, plateformes hébergées en local et gains mesurés, sur ${ordre.length} projets.">
+  <title>Luc Obama, data scientist et AI engineer en Île-de-France</title>
+  <meta name="description" content="Luc Obama, data scientist et AI engineer en Île-de-France : assistants RAG en ligne, automatisation, plateformes hébergées en local et gains mesurés, sur ${ordre.length} projets.">
   <meta property="og:title" content="Luc Obama, data scientist et AI engineer">
   <meta property="og:description" content="Je transforme une question métier en modèle mesuré, puis en service en production.">
   <meta property="og:type" content="website">
@@ -245,7 +246,7 @@ const html = `<!doctype html>
             <a class="btn btn--primary" href="#travaux">Voir les ${ordre.length} projets${icone('bas')}</a>
             <a class="btn" href="${MAIL_HREF}">${icone('mail')}M’écrire</a>
           </div>
-          <p class="hero__status" data-reveal style="--i:3">${icone('lieu', 16)}Nantes, ouvert à une alternance, un CDI ou une mission.</p>
+          <p class="hero__status" data-reveal style="--i:3">${icone('lieu', 16)}Île-de-France, mobile dans toute la France. Disponible en janvier 2027 pour une alternance, un CDI ou une mission.</p>
         </div>
       </div>
 
@@ -308,7 +309,7 @@ const html = `<!doctype html>
       <div class="container">
         <div class="tools__head" data-reveal>
           <h2 id="parcours-titre">Du génie logiciel à l’IA.</h2>
-          <p class="lead">Deux postes chez IBMH Conseils, après un master en data science.</p>
+          <p class="lead">Un master en data science, deux postes chez IBMH Conseils, puis un mastère en IA générative dès janvier 2027.</p>
         </div>
         <ol class="timeline">${parcours.map((e, i) => `
           <li class="timeline__item${i === 0 ? ' is-current' : ''}" data-reveal style="--i:${i}">
@@ -378,7 +379,7 @@ const html = `<!doctype html>
 
   <footer class="colophon">
     <div class="container">
-      <p>Luc Obama, Nantes. Chiffres tirés des rapports de chaque projet. Mis à jour en novembre 2026.</p>
+      <p>Luc Obama, Île-de-France. Chiffres tirés des rapports de chaque projet. Mis à jour en décembre 2026.</p>
     </div>
   </footer>
 
@@ -532,7 +533,7 @@ ${section('outils', 'Les outils', `<ul class="panel__tools detail__tools">${outi
 
   <footer class="colophon">
     <div class="container">
-      <p>Luc Obama, Nantes. Chiffres tirés des rapports du projet.</p>
+      <p>Luc Obama, Île-de-France. Chiffres tirés des rapports du projet.</p>
     </div>
   </footer>
 

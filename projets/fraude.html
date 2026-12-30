@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraude par carte, projet de Luc Obama</title>
+  <meta name="description" content="Quelles transactions bloquer, sans gêner les clients honnêtes ? 59 fraudes sur 71 détectées en validation, pour 2 fausses alertes. Sur des périodes futures, la détection descend à 73 %.">
+  <meta property="og:title" content="Fraude par carte, projet de Luc Obama">
+  <meta property="og:description" content="Quelles transactions bloquer, sans gêner les clients honnêtes ?">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/site.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="bar">
+    <div class="container bar__inner">
+      <a class="wordmark" href="../" aria-label="Luc Obama, accueil du portfolio">Luc Obama</a>
+      <nav class="bar__nav" aria-label="Navigation principale">
+        <a href="../#travaux">Travaux</a>
+        <a href="../#methode">Méthode</a>
+        <a href="../#parcours">Parcours</a>
+        <a class="bar__action" href="../#contact"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="detail">
+    <section class="detail__hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Fil d’Ariane">
+          <a href="../#travaux"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Tous les projets</a>
+          <span class="num">12 / 13</span>
+        </nav>
+        <div class="detail__head">
+          <div class="detail__title" data-reveal>
+            <div class="panel__bar">
+              <span class="chip"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>Banque et finance</span>
+              <span class="chip chip--cool">Data science</span>
+            </div>
+            <h1>Fraude par carte</h1>
+            <p class="lead">Quelles transactions bloquer, sans gêner les clients honnêtes ?</p>
+            <p class="detail__links"><a class="btn" href="https://github.com/Loscope29/Fraud-Detection-Machine-Learning"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Voir le dépôt</a></p>
+          </div>
+          <p class="reading detail__reading" data-reveal style="--i:1"><span class="reading__val num">83,1 %</span><span class="reading__unit">des fraudes détectées, en validation</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail__par" aria-label="En bref">
+      <div class="container">
+        <dl class="par par--wide" data-reveal>
+          <div><dt>Problème</dt><dd>Repérer des fraudes très rares, 0,17 % des transactions, sans noyer les analystes sous les fausses alertes.</dd></div>
+          <div><dt>Approche</dt><dd>Seize combinaisons de modèles et de rééquilibrages comparées dans MLflow, données versionnées avec DVC, seuil calibré.</dd></div>
+          <div><dt>Résultat</dt><dd>59 fraudes sur 71 détectées en validation, pour 2 fausses alertes. Sur des périodes futures, la détection descend à 73 %.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="detail__viz" aria-label="Average precision en validation, meilleure variante de chaque modèle">
+      <div class="container">
+        <figure class="viz viz--wide" data-draw>
+          <ol class="bars" aria-label="Average precision en validation, meilleure variante de chaque modèle">
+            <li class="bars__row" style="--i:0; --v:0.1427">
+              <span class="bars__label">Isolation Forest, non supervisé</span>
+              <span class="bars__track"><span class="bars__bar"></span><span class="bars__val num">0,143</span></span>
+            </li>
+            <li class="bars__row" style="--i:1; --v:0.7659">
+              <span class="bars__label">Régression logistique</span>
+              <span class="bars__track"><span class="bars__bar"></span><span class="bars__val num">0,766</span></span>
+            </li>
+            <li class="bars__row" style="--i:2; --v:0.8180">
+              <span class="bars__label">Arbre de décision</span>
+              <span class="bars__track"><span class="bars__bar"></span><span class="bars__val num">0,818</span></span>
+            </li>
+            <li class="bars__row" style="--i:3; --v:0.8393">
+              <span class="bars__label">Random Forest</span>
+              <span class="bars__track"><span class="bars__bar"></span><span class="bars__val num">0,839</span></span>
+            </li>
+            <li class="bars__row is-lead" style="--i:4; --v:0.8509">
+              <span class="bars__label">XGBoost</span>
+              <span class="bars__track"><span class="bars__bar"></span><span class="bars__val num">0,851</span></span>
+            </li>
+          </ol>
+          <figcaption>Average precision en validation, meilleure variante de chaque modèle</figcaption>
+        </figure>
+      </div>
+    </section>
+
+
+    <section class="detail__section" aria-labelledby="contexte">
+      <div class="container split">
+        <h2 id="contexte" data-reveal>Le contexte</h2>
+        <div data-reveal><p>Une fraude manquée coûte de l’argent, une fausse alerte bloque un client honnête. Avec 0,17 % de fraudes, un modèle qui répondrait toujours « rien à signaler » aurait raison presque à chaque fois, sans servir à rien.</p><p>Le projet compare donc les modèles sur l’average precision, puis règle le seuil pour équilibrer fraudes détectées et fausses alertes.</p><h3 class="detail__sub">Les données</h3><p>284 807 transactions par carte bancaire sur environ 48 heures, dont 492 fraudes. Les variables sont anonymisées, sauf le montant et l’heure.</p></div>
+      </div>
+    </section>
+
+    <section class="detail__section" aria-labelledby="demarche">
+      <div class="container split">
+        <h2 id="demarche" data-reveal>La démarche</h2>
+        <div data-reveal><ol class="detail__steps"><li>Retrait de 1 081 doublons exacts, découpage entraînement, validation et test, données versionnées avec DVC.</li><li>Seize combinaisons : quatre modèles et quatre façons de traiter le déséquilibre, suivies dans MLflow.</li><li>Isolation Forest comme référence non supervisée.</li><li>Seuil calibré à 0,252 sur la validation, puis analyse de sensibilité aux coûts.</li><li>Validation temporelle : entraîner sur le passé, évaluer sur trois périodes futures.</li><li>API FastAPI, interface Streamlit pour les analystes, Docker Compose et tests automatisés.</li></ol></div>
+      </div>
+    </section>
+
+    <section class="detail__section detail__results" aria-labelledby="resultats">
+      <div class="container">
+        <h2 id="resultats" data-reveal>Les résultats</h2>
+        <ul class="proofs__list detail__figures" data-reveal>
+          <li class="is-lead"><span class="proofs__val num">83,1 %</span><span class="proofs__label">des fraudes détectées en validation, 59 sur 71</span></li>
+          <li><span class="proofs__val num">2</span><span class="proofs__label">fausses alertes sur 42 488 transactions honnêtes</span></li>
+          <li><span class="proofs__val num">73 %</span><span class="proofs__label">des fraudes détectées sur les périodes futures, 224 sur 305</span></li>
+          <li><span class="proofs__val num">0,851</span><span class="proofs__label">d’average precision, contre 0,143 pour Isolation Forest</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="detail__section" aria-labelledby="limites">
+      <div class="container split">
+        <h2 id="limites" data-reveal>Les limites</h2>
+        <div data-reveal><ul class="detail__limits"><li>Le modèle et le seuil ont été choisis sur la validation : ces scores peuvent être optimistes, et le modèle n’a pas encore été évalué sur un jeu de test indépendant.</li><li>L’historique couvre environ 48 heures : la tenue dans le temps n’est pas démontrée.</li><li>Les coûts d’une fraude manquée et d’une fausse alerte sont simulés. Le modèle reste un prototype, pas un outil prêt pour la production.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="detail__section" aria-labelledby="outils">
+      <div class="container split">
+        <h2 id="outils" data-reveal>Les outils</h2>
+        <div data-reveal><ul class="panel__tools detail__tools"><li>XGBoost</li><li>MLflow</li><li>DVC</li><li>FastAPI</li><li>Streamlit</li><li>Docker</li></ul></div>
+      </div>
+    </section>
+
+    <nav class="detail__more" aria-label="Autres projets">
+      <div class="container detail__more-grid">
+        <a class="detail__next" href="churn.html"><span class="detail__dir"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Projet précédent</span><span class="detail__name">Attrition bancaire</span><span class="detail__sector">Banque et finance</span></a>
+        <a class="detail__next detail__next--right" href="model2prod.html"><span class="detail__dir">Projet suivant<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span><span class="detail__name">Model2Prod</span><span class="detail__sector">Formation</span></a>
+      </div>
+    </nav>
+
+    <section class="detail__cta">
+      <div class="container detail__cta-inner">
+        <h2>Un projet du même genre&nbsp;?</h2>
+        <div class="actions">
+          <a class="btn btn--primary" href="../#contact"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>M’écrire</a>
+          <a class="btn" href="../#travaux">Voir les 13 projets</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container">
+      <p>Luc Obama, Île-de-France. Chiffres tirés des rapports du projet.</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/site.js" defer></script>
+</body>
+</html>

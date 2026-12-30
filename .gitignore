@@ -9,3 +9,4 @@ references/
 .playwright-cli/
 
 .vercel
+.env*

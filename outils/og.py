@@ -83,7 +83,7 @@ def nuage(img, cx, cy, rayon, n_groupes, accent=None, graine=29):
 
 def entete(d):
     d.text((72, 64), 'Luc Obama', font=TITRE(30), fill=ENCRE)
-    d.text((72, 102), 'Data scientist et AI engineer, Nantes', font=TEXTE(24), fill=GRIS)
+    d.text((72, 102), 'Data scientist et AI engineer, Île-de-France', font=TEXTE(24), fill=GRIS)
 
 
 def lignes(texte, fonte, largeur, d):
